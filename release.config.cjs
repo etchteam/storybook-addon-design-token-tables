@@ -14,7 +14,6 @@ module.exports = {
         preset: 'conventionalcommits',
       },
     ],
-    '@semantic-release/changelog',
     [
       '@semantic-release/npm',
       {
@@ -22,8 +21,5 @@ module.exports = {
       },
     ],
     '@semantic-release/github',
-
-    // NOTE: this plugin must be last to ensure all updated files are committed
-    '@semantic-release/git',
   ],
 };

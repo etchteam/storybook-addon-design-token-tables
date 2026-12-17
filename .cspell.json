@@ -6,7 +6,6 @@
   "ignorePaths": [
     ".cspell.json",
     ".vscode/**",
-    "CHANGELOG.md",
     "dist.*/**",
     "dist/**",
     "node_modules",
