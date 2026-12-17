@@ -60,3 +60,26 @@
   --button-padding-inline: var(--spacing-sm);
   --button-padding-block: var(--spacing-xs);
 }
+
+:root {
+  /* Colour: semantic tokens that alias the palette */
+  --color-background: var(--palette-white);
+  --color-surface: var(--color-background);
+  --color-text: var(--palette-black);
+  --color-accent: var(--palette-blue);
+  --color-link: var(--color-accent);
+  --color-link-hover: color-mix(in srgb, var(--color-link) 80%, var(--palette-black));
+  --color-border: var(--color-missing, #ccc);
+
+  /* Deprecated: Use `--color-accent` instead. Remove by 01/06/2027. */
+  --color-primary: var(--palette-blue);
+
+  /* Deprecated: Use `--color-link-hover` instead. */
+  --color-primary-hover: var(--color-link-hover);
+  --color-secondary: var(--palette-purple);
+
+  /* Deprecated: No replacement, use a palette colour directly. */
+
+  /* The colour used behind highlighted text */
+  --color-highlight: var(--palette-yellow);
+}

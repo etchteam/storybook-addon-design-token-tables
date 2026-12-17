@@ -1,4 +1,3 @@
-
 import rawTokens from '../src/tokens.css?raw';
 
 import '../src/tokens.css';
@@ -7,6 +6,7 @@ const preview = {
   parameters: {
     designTokenTables: {
       collections: {
+        color: 'color',
         palette: 'color',
         'font-family': 'font-family',
         'font-size': 'font-size',
@@ -16,12 +16,9 @@ const preview = {
         shadow: 'shadow',
         spacing: 'spacing',
         opacity: 'opacity',
-        shadow: 'shadow',
       },
-      tokens: [
-        rawTokens,
-      ],
-    }
+      tokens: [rawTokens],
+    },
   },
 };
 
