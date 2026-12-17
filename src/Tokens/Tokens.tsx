@@ -2,8 +2,11 @@ import { DocsContext } from '@storybook/addon-docs/blocks';
 import cx from 'classnames';
 import React from 'react';
 
+import TokenLink from './TokenLink';
 import styles from './Tokens.module.css';
-import getTokens from './getTokens';
+import TracePopover from './TracePopover';
+import { getTokensFromMap } from './getTokens';
+import parseTokens from './parseTokens';
 
 function getPreviewType(
   token: { key: string; value: string },
@@ -46,6 +49,29 @@ function getContent(previewType: string, hasText: boolean): string {
   return hasText ? 'Lorem ipsum' : '';
 }
 
+const TOKEN_NAME_REGEX = /^--[\w-]+$/;
+
+function DeprecationMessage({ message }: { readonly message: string }) {
+  // Text in backticks is code: a token name becomes a link
+  const parts = message.split('`');
+
+  return (
+    <div className={styles['tokens__deprecation']}>
+      {parts.map((part, index) => {
+        if (index % 2 === 0 || index === parts.length - 1) {
+          return part;
+        }
+
+        return TOKEN_NAME_REGEX.test(part) ? (
+          <TokenLink key={index} tokenKey={part} />
+        ) : (
+          <code key={index}>{part}</code>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function Tokens({
   collection,
 }: {
@@ -58,8 +84,13 @@ export default function Tokens({
     collections: {},
   };
   const collections = addonParameters.collections || {};
+  const { deprecationPattern } = addonParameters;
   const rawTokens = addonParameters.tokens.join('\n');
-  const tokens = getTokens(rawTokens, collection);
+  const tokenMap = React.useMemo(
+    () => parseTokens(rawTokens, { deprecationPattern }),
+    [rawTokens, deprecationPattern],
+  );
+  const tokens = getTokensFromMap(tokenMap, collection);
 
   return (
     <table className={styles.tokens}>
@@ -82,9 +113,37 @@ export default function Tokens({
           ].includes(previewType);
 
           return (
-            <tr key={token.key}>
-              <td>{token.key}</td>
-              <td>{token.value}</td>
+            <tr key={token.key} data-token={token.key}>
+              <td>
+                <div className={styles['tokens__name']}>
+                  {token.key}
+                  {token.deprecated && (
+                    <span
+                      className={cx(
+                        'sb-unstyled',
+                        styles['tokens__deprecated-badge'],
+                      )}
+                    >
+                      Deprecated
+                    </span>
+                  )}
+                </div>
+                {token.deprecated && (
+                  <DeprecationMessage message={token.deprecated} />
+                )}
+              </td>
+              <td>
+                {token.value}
+                {token.value.indexOf('var(') !== -1 && (
+                  <div>
+                    <TracePopover
+                      tokenKey={token.key}
+                      tokenMap={tokenMap}
+                      showSwatch={previewType === 'color'}
+                    />
+                  </div>
+                )}
+              </td>
               <td
                 className={cx([
                   styles['tokens__preview-cell'],
