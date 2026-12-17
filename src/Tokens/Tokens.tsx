@@ -54,22 +54,24 @@ const TOKEN_NAME_REGEX = /^--[\w-]+$/;
 function DeprecationMessage({ message }: { readonly message: string }) {
   // Text in backticks is code: a token name becomes a link
   const parts = message.split('`');
+  const content: React.ReactNode[] = [];
+  // Where each part starts in the message, which is a stable key
+  let offset = 0;
 
-  return (
-    <div className={styles['tokens__deprecation']}>
-      {parts.map((part, index) => {
-        if (index % 2 === 0 || index === parts.length - 1) {
-          return part;
-        }
+  parts.forEach((part, index) => {
+    const key = offset;
+    offset += part.length + 1;
 
-        return TOKEN_NAME_REGEX.test(part) ? (
-          <TokenLink key={index} tokenKey={part} />
-        ) : (
-          <code key={index}>{part}</code>
-        );
-      })}
-    </div>
-  );
+    if (index % 2 === 0 || index === parts.length - 1) {
+      content.push(part);
+    } else if (TOKEN_NAME_REGEX.test(part)) {
+      content.push(<TokenLink key={key} tokenKey={part} />);
+    } else {
+      content.push(<code key={key}>{part}</code>);
+    }
+  });
+
+  return <div className={styles['tokens__deprecation']}>{content}</div>;
 }
 
 export default function Tokens({
@@ -134,7 +136,7 @@ export default function Tokens({
               </td>
               <td>
                 {token.value}
-                {token.value.indexOf('var(') !== -1 && (
+                {token.value.includes('var(') && (
                   <div>
                     <TracePopover
                       tokenKey={token.key}

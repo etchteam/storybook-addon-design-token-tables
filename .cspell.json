@@ -1,7 +1,7 @@
 {
   "version": "0.2",
   "language": "en,en-GB,lorem",
-  "words": ["DTCG"],
+  "words": ["DTCG", "popovertarget"],
   "maxNumberOfProblems": 1000,
   "ignorePaths": [
     ".cspell.json",
@@ -14,7 +14,5 @@
     "package.json"
   ],
   "noConfigSearch": true,
-  "ignoreWords": [
-    "etchteam"
-  ]
+  "ignoreWords": ["etchteam"]
 }

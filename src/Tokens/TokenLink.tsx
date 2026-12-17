@@ -5,8 +5,10 @@ import styles from './Tokens.module.css';
 
 const FLASH_DURATION = 1500;
 
-function findRow(tokenKey: string): HTMLElement | null {
-  return document.querySelector<HTMLElement>(`tr[data-token="${tokenKey}"]`);
+function findRow(tokenKey: string): HTMLTableRowElement | null {
+  return document.querySelector<HTMLTableRowElement>(
+    `tr[data-token="${tokenKey}"]`,
+  );
 }
 
 /**
@@ -29,7 +31,10 @@ export default function TokenLink({ tokenKey }: { readonly tokenKey: string }) {
     const row = findRow(tokenKey);
 
     if (!row) {
-      navigator.clipboard?.writeText(tokenKey).then(() => setCopied(true));
+      navigator.clipboard
+        ?.writeText(tokenKey)
+        .then(() => setCopied(true))
+        .catch(() => setCopied(false));
       return;
     }
 
@@ -38,12 +43,16 @@ export default function TokenLink({ tokenKey }: { readonly tokenKey: string }) {
 
     row.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
-    const flashClass = styles['tokens__row--flash'];
-    row.classList.remove(flashClass);
-    // Restart the animation if the row is already flashing
-    void row.offsetWidth;
-    row.classList.add(flashClass);
-    window.setTimeout(() => row.classList.remove(flashClass), FLASH_DURATION);
+    // Flash the row so it's easy to spot after scrolling
+    Array.prototype.forEach.call(row.cells, (cell: HTMLTableCellElement) => {
+      cell.animate?.(
+        [
+          { backgroundColor: 'rgb(2 156 253 / 25%)' },
+          { backgroundColor: 'transparent' },
+        ],
+        { duration: FLASH_DURATION, easing: 'ease-out' },
+      );
+    });
   };
 
   return (

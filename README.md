@@ -133,7 +133,7 @@ designTokenTables: {
 
 When a token's value uses `var()`, the table shows the value it resolves to underneath. Click it to see every token in the chain, down to the base value:
 
-```
+```text
 --color-link
   ↓ --color-accent
   ↓ --palette-blue

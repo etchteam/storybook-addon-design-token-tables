@@ -21,7 +21,7 @@
 .tokens__preview--border {
   border: var(--token-preview);
   border-bottom-width: 0;
-  border-radius: .5rem 0 0 0;
+  border-radius: .5rem 0 0;
   border-right-width: 0;
   height: 1rem;
   width: 2rem;
@@ -37,8 +37,8 @@
 .tokens__preview-cell--opacity {
   background-image: linear-gradient(
       to bottom,
-      rgba(255, 255, 255, var(--token-preview)),
-      rgba(255, 255, 255, var(--token-preview))
+      rgb(255 255 255 / var(--token-preview)),
+      rgb(255 255 255 / var(--token-preview))
     ),
     repeating-linear-gradient(-45deg, #ccc, #ccc 1px, #fff 1px, #fff 16px);
   padding: 0 !important;
@@ -64,7 +64,7 @@
 }
 
 .tokens__preview--radius {
-  border: 1px solid rgb(2, 156, 253);
+  border: 1px solid rgb(2 156 253);
   border-radius: var(--token-preview) 0 0 0;
   border-width: 2px 0 0 2px;
   height: 1rem;
@@ -78,8 +78,8 @@
 }
 
 .tokens__preview--spacing {
-  background: rgba(2, 156, 253, 0.2);
-  border: 2px solid rgb(2, 156, 253);
+  background: rgb(2 156 253 / 20%);
+  border: 2px solid rgb(2 156 253);
   border-width: 0 2px;
   height: 1rem;
   width: var(--token-preview);
@@ -139,25 +139,11 @@
   font-size: 0.75rem;
 }
 
-@keyframes tokens-row-flash {
-  from {
-    background-color: rgba(2, 156, 253, 0.25);
-  }
-
-  to {
-    background-color: transparent;
-  }
-}
-
-.tokens__row--flash > td {
-  animation: tokens-row-flash 1.5s ease-out;
-}
-
 /* Tracing */
 
 .tokens__swatch {
   background-clip: padding-box;
-  border: 1px solid rgba(0, 0, 0, 0.2);
+  border: 1px solid rgb(0 0 0 / 20%);
   border-radius: 3px;
   display: inline-block;
   flex: none;
@@ -184,8 +170,8 @@
 
 .tokens__trace-trigger:hover,
 .tokens__trace-trigger:focus-visible {
-  background: rgba(2, 156, 253, 0.08);
-  border-color: rgba(2, 156, 253, 0.4);
+  background: rgb(2 156 253 / 8%);
+  border-color: rgb(2 156 253 / 40%);
 }
 
 .tokens__trace-summary {
@@ -196,9 +182,9 @@
 
 .tokens__trace-popover {
   background: #fff;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  border: 1px solid rgb(0 0 0 / 15%);
   border-radius: 6px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 4px 16px rgb(0 0 0 / 15%);
   color: #2e3438;
   font-size: 0.8125rem;
   line-height: 1.5;
@@ -278,7 +264,7 @@
 }
 
 .tokens__trace-references {
-  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  border-top: 1px solid rgb(0 0 0 / 10%);
   margin-top: 0.75rem;
   padding-top: 0.75rem;
 }

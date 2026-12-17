@@ -179,6 +179,12 @@ export default function TracePopover({
     summary = lastStep.cycle ? 'Circular reference' : 'Unresolved';
   }
 
+  const hopLabel = hops === 1 ? 'hop' : 'hops';
+  const count =
+    isComposite && !hops
+      ? ` ${trace.references.length} tokens`
+      : ` · ${hops} ${hopLabel}`;
+
   return (
     <>
       <button
@@ -190,9 +196,7 @@ export default function TracePopover({
         <span aria-hidden="true">↳ </span>
         {showSwatch && !unresolved && <Swatch tokenKey={tokenKey} />}
         <span className={styles['tokens__trace-summary']}>{summary}</span>
-        {isComposite && !hops
-          ? ` ${trace.references.length} tokens`
-          : ` · ${hops} ${hops === 1 ? 'hop' : 'hops'}`}
+        {count}
       </button>
       <div
         ref={popoverRef}

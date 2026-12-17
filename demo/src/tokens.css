@@ -73,11 +73,13 @@
 
   /* Deprecated: Use `--color-accent` instead. Remove by 01/06/2027. */
   --color-primary: var(--palette-blue);
+
   /* Deprecated: Use `--color-link-hover` instead. */
   --color-primary-hover: var(--color-link-hover);
   --color-secondary: var(--palette-purple);
 
   /* Deprecated: No replacement, use a palette colour directly. */
+
   /* The colour used behind highlighted text */
   --color-highlight: var(--palette-yellow);
 }

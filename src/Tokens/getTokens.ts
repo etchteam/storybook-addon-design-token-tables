@@ -11,7 +11,7 @@ export function getTokensFromMap(map: TokenMap, collection: string): Token[] {
   const prefix = `--${collection}`;
 
   return map.order
-    .filter((key) => key.indexOf(prefix) === 0)
+    .filter((key) => key.startsWith(prefix))
     .map((key) => map.tokens[key]);
 }
 
