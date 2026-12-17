@@ -1,7 +1,7 @@
 {
   "version": "0.2",
   "language": "en,en-GB,lorem",
-  "words": [],
+  "words": ["DTCG"],
   "maxNumberOfProblems": 1000,
   "ignorePaths": [
     ".cspell.json",
