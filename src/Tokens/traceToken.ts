@@ -35,7 +35,7 @@ export function getReferences(value: string): string[] {
   VAR_REFERENCE_REGEX.lastIndex = 0;
 
   while ((match = VAR_REFERENCE_REGEX.exec(value)) !== null) {
-    if (references.indexOf(match[1]) === -1) {
+    if (!references.includes(match[1])) {
       references.push(match[1]);
     }
   }
@@ -52,7 +52,7 @@ function normalise(value: string): string {
  */
 export default function traceToken(key: string, map: TokenMap): TokenTrace {
   const steps: TraceStep[] = [];
-  const visited: Record<string, boolean> = {};
+  const visited: Record<string, boolean> = Object.create(null);
   let currentKey = key;
   let fallback: string | undefined;
 

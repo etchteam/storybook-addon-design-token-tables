@@ -153,4 +153,42 @@ describe('parseTokens', () => {
       ],
     );
   });
+
+  it('ignores declarations that are not custom properties', () => {
+    const map = parseTokens(`:root {
+  /* Deprecated: Old. */
+  color-scheme: light;
+  --a: 1px;
+}`);
+
+    assert.deepEqual(map.order, ['--a']);
+    assert.equal(map.tokens['--a'].deprecated, undefined);
+  });
+
+  it('reads a declaration that a comment interrupts', () => {
+    const map = parseTokens(`:root {
+  --a: /* the base unit */ 1px;
+}`);
+
+    assert.equal(map.tokens['--a'].value, '1px');
+  });
+
+  it('stops at an unterminated comment', () => {
+    const map = parseTokens(`:root {
+  --a: 1px;
+  /* Deprecated: never closed
+  --b: 2px;
+}`);
+
+    assert.deepEqual(map.order, ['--a']);
+  });
+
+  it('parses input that makes backtracking regexes slow in linear time', () => {
+    const start = Date.now();
+    parseTokens(`:root { /*${'/*a'.repeat(50000)} }`);
+    parseTokens(`:root { ${'--'.repeat(50000)} }`);
+    parseTokens(`:root { ---:${' '.repeat(50000)} }`);
+
+    assert.ok(Date.now() - start < 1000);
+  });
 });
